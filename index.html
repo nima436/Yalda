@@ -1,0 +1,321 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>شب یلدا | انجمن ما</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;900&display=swap');
+
+:root {
+  --red: #a82035;
+  --gold: #e8bd70;
+  --dark: #171326;
+  --cream: #fff3df;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: 'Vazirmatn', Tahoma, sans-serif;
+  color: var(--cream);
+  background:
+    radial-gradient(ellipse at top, #492039 0%, transparent 60%),
+    linear-gradient(145deg, #171326, #30152b 65%, #151323);
+  min-height: 100vh;
+  text-align: center;
+}
+
+header {
+  padding: 28px 15px 10px;
+}
+
+.logo {
+  width: 75px;
+  height: 75px;
+  border: 2px solid var(--gold);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 35px;
+  margin: auto;
+  background: #ffffff10;
+}
+
+h1 {
+  color: var(--gold);
+  font-size: clamp(25px, 6vw, 39px);
+  margin: 18px 0 8px;
+}
+
+.subtitle {
+  color: #ead9c5;
+  font-size: 14px;
+}
+
+.container {
+  max-width: 760px;
+  margin: auto;
+  padding: 15px;
+}
+
+.menu {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 25px 0;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: 1px solid var(--gold);
+  border-radius: 12px;
+  padding: 12px 19px;
+  background: var(--red);
+  color: white;
+  font-size: 14px;
+  transition: .2s;
+}
+
+button:hover {
+  transform: translateY(-2px);
+  background: #c5374c;
+}
+
+.menu button {
+  background: #ffffff12;
+}
+
+.card {
+  background: #ffffff0b;
+  border: 1px solid #e8bd7050;
+  border-radius: 22px;
+  padding: 25px 18px;
+  margin: 22px 0;
+  box-shadow: 0 12px 35px #0003;
+}
+
+.card h2 {
+  color: var(--gold);
+  font-size: 23px;
+}
+
+.letter {
+  background: linear-gradient(145deg,#fff1d9,#e9c99e);
+  color: #542437;
+  border-radius: 15px;
+  padding: 24px 18px;
+  line-height: 2.2;
+  margin-top: 20px;
+}
+
+.letter h2 { color: #a82035; }
+
+.hidden { display: none; }
+
+.poem {
+  font-size: 18px;
+  line-height: 2.4;
+  color: #ffe4ae;
+  margin: 20px 0;
+}
+
+.interpretation {
+  color: #eee0d5;
+  line-height: 2;
+  font-size: 14px;
+  border-top: 1px solid #ffffff25;
+  padding-top: 15px;
+}
+
+.wheel {
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  margin: 25px auto;
+  border: 7px solid var(--gold);
+  background: conic-gradient(
+    #a82035 0deg 60deg,
+    #e8bd70 60deg 120deg,
+    #542c56 120deg 180deg,
+    #a82035 180deg 240deg,
+    #e8bd70 240deg 300deg,
+    #542c56 300deg 360deg
+  );
+  display: grid;
+  place-items: center;
+  font-size: 34px;
+  transition: transform 3s cubic-bezier(.15,.7,.15,1);
+}
+
+.result {
+  color: var(--gold);
+  min-height: 55px;
+  line-height: 2;
+  margin-top: 15px;
+}
+
+footer {
+  padding: 30px 15px;
+  color: #c9b9b9;
+  font-size: 12px;
+  line-height: 2;
+}
+
+a { color: var(--gold); }
+
+@media(max-width:480px) {
+  .card { padding: 20px 13px; }
+  .menu button { flex: 1 1 40%; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">🍉</div>
+  <h1>یلدا، بهانه‌ای برای با هم بودن</h1>
+  <p class="subtitle">یک هدیه کوچک برای رفقای هم‌دانشگاهی؛ حتی از پشت صفحه‌ها</p>
+</header>
+
+<main class="container">
+
+  <nav class="menu">
+    <button onclick="showSection('postcard')">💌 کارت‌پستال یلدا</button>
+    <button onclick="showSection('hafez')">📖 فال حافظ</button>
+    <button onclick="showSection('wheel')">🎡 گردونه چالش</button>
+  </nav>
+
+  <section class="card" id="postcard">
+    <div style="font-size:45px">✉️</div>
+    <h2>تحفه‌ای برای شما</h2>
+    <p>یک پیام کوچک از طرف دوستانتان منتظر شماست.</p>
+    <button onclick="reveal()">باز کردن کارت‌پستال</button>
+
+    <div class="letter hidden" id="letter">
+      <h2>یلداتون به مهر و شادی ❤️</h2>
+      در بلندترین شب سال، آرزو می‌کنیم
+      چراغ دلتون همیشه روشن، سفره‌هاتون
+      پربرکت و لحظه‌هاتون سرشار از عشق
+      و آرامش باشه. 🍎✨
+      <br>
+      با مهر؛ انجمن اسلامی دانشجویان مستقل
+      <br>
+      به امید روزهایی روشن‌تر، در کنار هم 🌿
+    </div>
+  </section>
+
+  <section class="card" id="hafez">
+    <div style="font-size:40px">🌙</div>
+    <h2>فال حافظ</h2>
+    <p>نیت کنید و دکمه را بزنید؛ هر بار فالی تازه دریافت می‌کنید.</p>
+    <button onclick="getFal()">نیت کردم؛ فال بگیر</button>
+
+    <div id="falResult" class="hidden">
+      <div class="poem" id="poem"></div>
+      <h3 style="color:var(--gold)">تعبیر فال</h3>
+      <p class="interpretation" id="meaning"></p>
+      <button onclick="getFal()">فال دیگری بگیر</button>
+    </div>
+  </section>
+
+  <section class="card" id="wheel">
+    <div style="font-size:40px">🎡</div>
+    <h2>گردونه چالش یلدایی</h2>
+    <p>گردونه را بچرخانید و چالش امشب‌تان را دریافت کنید!</p>
+    <div style="font-size:25px;color:var(--gold)">▼</div>
+    <div class="wheel" id="wheelCircle">🍉</div>
+    <button id="spinButton" onclick="spin()">بچرخون!</button>
+    <div class="result" id="challengeResult"></div>
+  </section>
+
+</main>
+
+<footer>
+  یلدا، بهانه‌ای برای با هم بودن؛ حتی اگر فاصله‌ها میان ما باشد. ❤️
+  <br>
+  انجمن اسلامی دانشجویان مستقل
+  <br>
+  طراحی و اجرا با مهر
+</footer>
+
+<script>
+function showSection(id) {
+  document.getElementById(id).scrollIntoView({
+    behavior: 'smooth',
+    block: 'center'
+  });
+}
+
+function reveal() {
+  document.getElementById('letter').classList.remove('hidden');
+}
+
+const fales = [
+  {
+    poem: `یوسف گمگشته بازآید به کنعان غم مخور<br>
+      کلبه احزان شود روزی گلستان غم مخور`,
+    meaning: 'ناامیدی را کنار بگذار. سختی‌ها همیشگی نیستند و با صبر و امید می‌توانی به روزهای روشن‌تری برسی.'
+  },
+  {
+    poem: `دوش وقت سحر از غصه نجاتم دادند<br>
+      و اندر آن ظلمت شب آب حیاتم دادند`,
+    meaning: 'دوران سختی می‌تواند به فرصتی برای رشد و شروعی تازه تبدیل شود. امیدت را حفظ کن.'
+  },
+  {
+    poem: `رسید مژده که ایام غم نخواهد ماند<br>
+      چنان نماند و چنین نیز هم نخواهد ماند`,
+    meaning: 'هیچ وضعیتی پایدار نیست. روزهای دشوار می‌گذرند؛ با آرامش و امید مسیرت را ادامه بده.'
+  }
+];
+
+function getFal() {
+  const index = Math.floor(Math.random() * fales.length);
+  document.getElementById('poem').innerHTML = fales[index].poem;
+  document.getElementById('meaning').textContent = fales[index].meaning;
+  document.getElementById('falResult').classList.remove('hidden');
+}
+
+const challenges = [
+  'یک خاطره شیرین از دوران دانشجویی تعریف کن.',
+  'برای یکی از دوستانت یک پیام محبت‌آمیز بفرست.',
+  'یک بیت شعر درباره زمستان بخوان.',
+  'یک عکس خلاقانه با حال‌وهوای یلدا بگیر.',
+  'از یکی از اعضای خانواده‌ات تشکر کن.',
+  'یک آرزوی خوب برای هم‌دانشگاهی‌هایت بنویس.'
+];
+
+let spinning = false;
+let rotation = 0;
+
+function spin() {
+  if (spinning) return;
+
+  spinning = true;
+  document.getElementById('spinButton').disabled = true;
+  document.getElementById('challengeResult').textContent =
+    'گردونه در حال چرخیدن است...';
+
+  const index = Math.floor(Math.random() * challenges.length);
+  rotation += 1800 + Math.floor(Math.random() * 360);
+
+  const wheel = document.getElementById('wheelCircle');
+  wheel.style.transform = `rotate(${rotation}deg)`;
+
+  setTimeout(() => {
+    document.getElementById('challengeResult').textContent =
+      '🎉 چالش شما: ' + challenges[index];
+    spinning = false;
+    document.getElementById('spinButton').disabled = false;
+  }, 3100);
+}
+</script>
+
+</body>
+</html>
