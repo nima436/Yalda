@@ -2,474 +2,356 @@
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>شب یلدای انجمن اسلامی دانشجویان مستقل</title>
-  <meta name="description" content="ویژه برنامه مجازی شب یلدا؛ انجمن اسلامی دانشجویان مستقل دانشگاه علوم پزشکی رفسنجان">
-  <style>
-    @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap');
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>شب یلدای انجمن اسلامی</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap');
 
-    :root {
-      --red: #9e1832;
-      --dark-red: #671126;
-      --green: #174c3b;
-      --gold: #e7bd68;
-      --cream: #fff8ed;
-      --ink: #38252a;
-    }
-
-    * { box-sizing: border-box; }
-
-    body {
-      margin: 0;
-      font-family: 'Vazirmatn', Tahoma, sans-serif;
-      color: var(--ink);
-      background:
-        radial-gradient(circle at 10% 5%, rgba(231,189,104,.18), transparent 25%),
-        linear-gradient(145deg, #fff8ed, #f8e9dc);
-      line-height: 1.9;
-    }
-
-    button, input, textarea { font: inherit; }
-
-    .hero {
-      color: white;
-      text-align: center;
-      padding: 34px 18px 55px;
-      background: linear-gradient(135deg, var(--dark-red), var(--red), #b43a42);
-      border-radius: 0 0 35px 35px;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .hero::before, .hero::after {
-      content: "✦";
-      position: absolute;
-      color: rgba(255,255,255,.15);
-      font-size: 100px;
-    }
-
-    .hero::before { top: 0; right: 5%; }
-    .hero::after { bottom: -35px; left: 5%; }
-
-    .logo {
-      width: 125px;
-      height: 125px;
-      object-fit: contain;
-      border-radius: 50%;
-      background: white;
-      padding: 5px;
-      border: 3px solid var(--gold);
-      box-shadow: 0 8px 25px rgba(0,0,0,.2);
-      position: relative;
-      z-index: 1;
-    }
-
-    .hero h1 {
-      margin: 15px 0 4px;
-      font-size: clamp(23px, 5vw, 36px);
-      font-weight: 800;
-      position: relative;
-      z-index: 1;
-    }
-
-    .hero p {
-      margin: 0;
-      color: #ffe8bd;
-      position: relative;
-      z-index: 1;
-    }
-
-    .container {
-      width: min(920px, 92%);
-      margin: -25px auto 45px;
-      position: relative;
-    }
-
-    .card {
-      background: rgba(255,255,255,.92);
-      border: 1px solid rgba(158,24,50,.10);
-      border-radius: 22px;
-      padding: 24px;
-      margin: 22px 0;
-      box-shadow: 0 10px 30px rgba(80,35,35,.08);
-    }
-
-    .section-title {
-      color: var(--red);
-      font-size: 22px;
-      font-weight: 800;
-      margin: 0 0 12px;
-    }
-
-    .intro { text-align: center; }
-    .intro p { margin: 5px 0; }
-
-    .countdown {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 10px;
-      margin-top: 18px;
-    }
-
-    .time-box {
-      background: #fff4e5;
-      border: 1px solid #f0d7ae;
-      border-radius: 15px;
-      padding: 12px 5px;
-    }
-
-    .time-box strong {
-      display: block;
-      color: var(--red);
-      font-size: 25px;
-      line-height: 1.5;
-    }
-
-    .time-box span { font-size: 12px; color: #765c54; }
-
-    .btn {
-      border: 0;
-      border-radius: 12px;
-      padding: 11px 19px;
-      cursor: pointer;
-      color: white;
-      background: var(--red);
-      transition: .2s;
-      font-weight: 700;
-    }
-
-    .btn:hover { transform: translateY(-2px); filter: brightness(1.08); }
-    .btn.green { background: var(--green); }
-    .btn.gold { background: #a87827; }
-
-    .wheel-area { text-align: center; }
-
-    .wheel-wrap {
-      width: min(340px, 82vw);
-      margin: 22px auto 12px;
-      position: relative;
-      padding-top: 12px;
-    }
-
-    #wheel {
-      width: 100%;
-      display: block;
-      border-radius: 50%;
-      filter: drop-shadow(0 8px 12px rgba(0,0,0,.18));
-      transition: transform 5s cubic-bezier(.12,.75,.12,1);
-    }
-
-    .pointer {
-      position: absolute;
-      z-index: 2;
-      top: 0;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 0;
-      height: 0;
-      border-left: 17px solid transparent;
-      border-right: 17px solid transparent;
-      border-top: 29px solid #29201d;
-      filter: drop-shadow(0 2px 2px rgba(0,0,0,.25));
-    }
-
-    .wheel-result {
-      min-height: 35px;
-      margin: 12px 0;
-      color: var(--green);
-      font-weight: 800;
-      font-size: 18px;
-    }
-
-    .hint { color: #806b63; font-size: 13px; }
-
-    textarea {
-      width: 100%;
-      min-height: 110px;
-      resize: vertical;
-      border: 1px solid #e7d5c5;
-      border-radius: 13px;
-      padding: 13px;
-      background: #fffdf9;
-      outline-color: var(--red);
-    }
-
-    .fortune-text {
-      background: #fff7e9;
-      border-right: 4px solid var(--gold);
-      border-radius: 12px;
-      padding: 15px;
-      margin-top: 15px;
-      white-space: pre-line;
-    }
-
-    .postcard {
-      border: 2px dashed #d6a75d;
-      border-radius: 18px;
-      padding: 22px;
-      text-align: center;
-      background: linear-gradient(135deg, #fffaf0, #fff0e4);
-    }
-
-    .postcard h3 { color: var(--red); margin-top: 0; }
-    .postcard p { margin-bottom: 0; }
-
-    .actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 9px;
-      justify-content: center;
-      margin-top: 16px;
-    }
-
-    .footer {
-      text-align: center;
-      color: #826b60;
-      font-size: 13px;
-      padding: 15px 10px 35px;
-    }
-
-    @media (max-width: 520px) {
-      .card { padding: 18px; }
-      .countdown { gap: 6px; }
-      .time-box strong { font-size: 21px; }
-      .time-box span { font-size: 11px; }
-    }
-  </style>
+:root {
+  --red:#9e1832;
+  --dark-red:#671126;
+  --green:#174c3b;
+  --gold:#e7bd68;
+  --cream:#fff8ed;
+  --ink:#38252a;
+}
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;max-width:100%;overflow-x:hidden}
+body{
+  font-family:'Vazirmatn',Tahoma,sans-serif;
+  color:var(--ink);
+  background:linear-gradient(145deg,#fff8ed,#f8e9dc);
+  line-height:1.9;
+}
+button,textarea{font:inherit}
+.hero{
+  color:white;text-align:center;padding:34px 18px 55px;
+  background:linear-gradient(135deg,var(--dark-red),var(--red),#b43a42);
+  border-radius:0 0 35px 35px;
+}
+.logo{
+  width:125px;height:125px;object-fit:contain;
+  border-radius:50%;background:white;padding:5px;
+  border:3px solid var(--gold);
+  box-shadow:0 8px 25px #0003;
+}
+.hero h1{margin:15px 0 4px;font-size:clamp(23px,5vw,36px);font-weight:800}
+.hero p{margin:0;color:#ffe8bd}
+.container{width:min(920px,92%);margin:-25px auto 45px;position:relative}
+.card{
+  background:rgba(255,255,255,.94);
+  border:1px solid #9e18321a;border-radius:22px;
+  padding:24px;margin:22px 0;
+  box-shadow:0 10px 30px #50232314;
+}
+.section-title{color:var(--red);font-size:22px;font-weight:800;margin:0 0 12px}
+.intro{text-align:center}
+.btn{
+  border:0;border-radius:12px;padding:11px 19px;
+  cursor:pointer;color:white;background:var(--red);
+  font-weight:700;transition:.2s;
+}
+.btn:hover{filter:brightness(1.08)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn.green{background:var(--green)}
+.btn.gold{background:#a87827}
+.wheel-area{text-align:center;overflow:hidden}
+.wheel-wrap{
+  width:min(340px,82vw);margin:22px auto 12px;
+  position:relative;padding-top:12px;
+  overflow:hidden;
+  touch-action:pan-y;
+  contain:layout paint;
+}
+#wheel{
+  width:100%;height:auto;display:block;
+  border-radius:50%;
+  filter:drop-shadow(0 8px 12px #0003);
+  transition:transform 5s cubic-bezier(.12,.75,.12,1);
+  transform-origin:50% 50%;
+  will-change:transform;
+}
+.pointer{
+  position:absolute;z-index:2;top:0;left:50%;
+  transform:translateX(-50%);
+  width:0;height:0;
+  border-left:17px solid transparent;
+  border-right:17px solid transparent;
+  border-top:29px solid #29201d;
+}
+.wheel-result{
+  min-height:35px;margin:12px 0;color:var(--green);
+  font-weight:800;font-size:18px;
+}
+.wheel-description{
+  display:none;text-align:right;background:#fff7e9;
+  border-right:4px solid var(--gold);
+  border-radius:12px;padding:15px;margin-top:12px;
+}
+.wheel-description strong{color:var(--red)}
+.hint{color:#806b63;font-size:13px}
+textarea{
+  width:100%;min-height:110px;resize:vertical;
+  border:1px solid #e7d5c5;border-radius:13px;
+  padding:13px;background:#fffdf9;outline-color:var(--red);
+}
+.fortune-text{
+  background:#fff7e9;border-right:4px solid var(--gold);
+  border-radius:12px;padding:15px;margin-top:15px;
+  white-space:pre-line;
+}
+.postcard{
+  border:2px dashed #d6a75d;border-radius:18px;
+  padding:22px;text-align:center;
+  background:linear-gradient(135deg,#fffaf0,#fff0e4);
+}
+.postcard h3{color:var(--red);margin-top:0}
+.actions{display:flex;flex-wrap:wrap;gap:9px;justify-content:center;margin-top:16px}
+.footer{text-align:center;color:#826b60;font-size:13px;padding:15px 10px 35px}
+@media(max-width:520px){
+  .card{padding:18px}
+}
+</style>
 </head>
 
 <body>
-  <header class="hero">
-    <img class="logo" src="IMG_20261208_233931_127.jpg" alt="لوگوی انجمن اسلامی دانشجویان مستقل">
-    <h1>یلدا؛ بهانه‌ای برای باهم بودن</h1>
-    <p>ویژه برنامه شب یلدا</p>
-  </header>
+<header class="hero">
+  <img class="logo" src="IMG_20261208_233931_127.jpg" alt="لوگوی انجمن اسلامی دانشجویان مستقل">
+  <h1>یلدا؛ بهانه‌ای برای باهم بودن</h1>
+  <p>ویژه برنامه شب یلدا</p>
+</header>
 
-  <main class="container">
-    <section class="card intro">
-      <h2 class="section-title">شب یلداتون مبارک ❤️</h2>
-      <p>بلندترین شب سال، فرصتی برای کنار هم بودن، خاطره ساختن و زنده نگه‌داشتن رسم‌های زیبای ایرانی است.</p>
-      <p>انجمن اسلامی دانشجویان مستقل دانشگاه علوم پزشکی رفسنجان، این شب زیبا را به شما تبریک می‌گوید.</p>
-    </section>
+<main class="container">
 
-    <section class="card">
-      <h2 class="section-title">شمارش معکوس تا شب یلدا</h2>
-      <div class="countdown">
-        <div class="time-box"><strong id="days">۰</strong><span>روز</span></div>
-        <div class="time-box"><strong id="hours">۰</strong><span>ساعت</span></div>
-        <div class="time-box"><strong id="minutes">۰</strong><span>دقیقه</span></div>
-        <div class="time-box"><strong id="seconds">۰</strong><span>ثانیه</span></div>
-      </div>
-      <p id="countdown-message" class="hint" style="text-align:center"></p>
-    </section>
+<section class="card intro">
+  <h2 class="section-title">شب یلداتون مبارک ❤️</h2>
+  <p>بلندترین شب سال، فرصتی برای کنار هم بودن، خاطره ساختن و زنده نگه‌داشتن رسم‌های زیبای ایرانی است.</p>
+  <p>انجمن اسلامی دانشجویان مستقل دانشگاه علوم پزشکی رفسنجان، این شب زیبا را به شما تبریک می‌گوید.</p>
+</section>
 
-    <section class="card wheel-area">
-      <h2 class="section-title">گردونه یلدایی</h2>
-      <p>گردونه را بچرخان و فعالیت یلدایی خودت را انتخاب کن!</p>
+<section class="card wheel-area">
+  <h2 class="section-title">گردونه یلدایی</h2>
+  <p>گردونه را بچرخان و فعالیت یلدایی خودت را انتخاب کن!</p>
 
-      <div class="wheel-wrap">
-        <div class="pointer"></div>
-        <canvas id="wheel" width="600" height="600"></canvas>
-      </div>
+  <div class="wheel-wrap">
+    <div class="pointer"></div>
+    <canvas id="wheel" width="600" height="600"></canvas>
+  </div>
 
-      <button class="btn" id="spinButton" onclick="spinWheel()">چرخاندن گردونه</button>
-      <div class="wheel-result" id="wheelResult"></div>
-      <p class="hint">با هر بار چرخش، یک پیشنهاد یلدایی برایت انتخاب می‌شود.</p>
-    </section>
+  <button class="btn" id="spinButton" onclick="spinWheel()">چرخاندن گردونه</button>
+  <div class="wheel-result" id="wheelResult"></div>
+  <div class="wheel-description" id="wheelDescription"></div>
+  <p class="hint" id="spinCount">تعداد چرخش باقی‌مانده: ۲ بار</p>
+</section>
 
-    <section class="card">
-      <h2 class="section-title">فال حافظ</h2>
-      <p>نیتی کن و برای گرفتن فال، دکمه زیر را بزن.</p>
-      <button class="btn green" onclick="getFortune()">گرفتن فال حافظ</button>
-      <div id="fortune" class="fortune-text" style="display:none"></div>
-    </section>
+<section class="card">
+  <h2 class="section-title">فال حافظ</h2>
+  <p>نیتی کن و برای گرفتن فال، دکمه زیر را بزن.</p>
+  <button class="btn green" onclick="getFortune()">گرفتن فال حافظ</button>
+  <div id="fortune" class="fortune-text" style="display:none"></div>
+</section>
 
-    <section class="card">
-      <h2 class="section-title">کارت تبریک یلدایی</h2>
-      <div class="postcard" id="postcard">
-        <h3>یلدایتان سرشار از مهر و لبخند 🍉</h3>
-        <p>امیدواریم در کنار عزیزانتان، شبی پر از آرامش، شادی و خاطره‌های شیرین داشته باشید.</p>
-        <p><strong>انجمن اسلامی دانشجویان مستقل</strong></p>
-        <p>دانشگاه علوم پزشکی رفسنجان</p>
-      </div>
-      <div class="actions">
-        <button class="btn gold" onclick="sharePostcard()">اشتراک‌گذاری کارت</button>
-        <button class="btn green" onclick="copyGreeting()">کپی متن تبریک</button>
-      </div>
-    </section>
+<section class="card">
+  <h2 class="section-title">کارت تبریک یلدایی</h2>
+  <div class="postcard">
+    <h3>یلدایتان سرشار از مهر و لبخند 🍉</h3>
+    <p>امیدواریم در کنار عزیزانتان، شبی پر از آرامش، شادی و خاطره‌های شیرین داشته باشید.</p>
+    <p><strong>انجمن اسلامی دانشجویان مستقل</strong></p>
+    <p>دانشگاه علوم پزشکی رفسنجان</p>
+  </div>
+  <div class="actions">
+    <button class="btn gold" onclick="sharePostcard()">اشتراک‌گذاری کارت</button>
+    <button class="btn green" onclick="copyGreeting()">کپی متن تبریک</button>
+  </div>
+</section>
 
-    <section class="card">
-      <h2 class="section-title">خاطره یلدایی تو</h2>
-      <p>یک خاطره یا جمله کوتاه از شب یلدا بنویس.</p>
-      <textarea id="memoryText" placeholder="خاطره یلدایی من..."></textarea>
-      <div class="actions">
-        <button class="btn" onclick="shareMemory()">اشتراک‌گذاری خاطره</button>
-      </div>
-    </section>
-  </main>
+<section class="card">
+  <h2 class="section-title">خاطره یلدایی تو</h2>
+  <p>یک خاطره یا جمله کوتاه از شب یلدا بنویس.</p>
+  <textarea id="memoryText" placeholder="خاطره یلدایی من..."></textarea>
+  <div class="actions">
+    <button class="btn" onclick="shareMemory()">اشتراک‌گذاری خاطره</button>
+  </div>
+</section>
 
-  <footer class="footer">
-    انجمن اسلامی دانشجویان مستقل دانشگاه علوم پزشکی رفسنجان
-  </footer>
+</main>
 
-  <script>
-    // شمارش معکوس شب یلدا
-    function updateCountdown() {
-      const now = new Date();
-      let target = new Date(now.getFullYear(), 11, 21, 23, 59, 59);
+<footer class="footer">
+  انجمن اسلامی دانشجویان مستقل دانشگاه علوم پزشکی رفسنجان
+</footer>
 
-      if (now > target) {
-        target = new Date(now.getFullYear() + 1, 11, 21, 23, 59, 59);
-      }
+<script>
+// اطلاعات گردونه
+const options = [
+  {
+    title:'عکس یلدایی',
+    description:'از سفره یلداتون واسه ما عکس بفرستین'
+  },
+  {
+    title:'پیام تبریک',
+    description:'به کسی که مدت هاست باهاش ارتباط نداری پیام بده و شب یلدا رو تبریک بگو'
+  },
+  {
+    title:'خاطره یلدا',
+    description:'یک خاطره خوب از شب یلدا، با حال و هوای دانشگاهی برامون بفرست'
+  },
+  {
+    title:'غزل‌خوانی',
+    description:'یه ویس از خواندن غزل بگیرید و برای ما بفرستید'
+  }
+];
 
-      const diff = Math.max(0, target - now);
-      const day = Math.floor(diff / 86400000);
-      const hour = Math.floor((diff % 86400000) / 3600000);
-      const minute = Math.floor((diff % 3600000) / 60000);
-      const second = Math.floor((diff % 60000) / 1000);
+const canvas=document.getElementById('wheel');
+const ctx=canvas.getContext('2d');
+const slice=Math.PI*2/4;
+const colors=['#9e1832','#174c3b','#bd8737','#74233b'];
 
-      const fa = n => n.toLocaleString('fa-IR');
-      document.getElementById('days').textContent = fa(day);
-      document.getElementById('hours').textContent = fa(hour);
-      document.getElementById('minutes').textContent = fa(minute);
-      document.getElementById('seconds').textContent = fa(second);
-      document.getElementById('countdown-message').textContent =
-        diff === 0 ? 'شب یلدا مبارک!' : 'تا پایان شب یلدا زمان باقی مانده است.';
-    }
+function drawWheel(){
+  const center=300,radius=285;
+  ctx.clearRect(0,0,600,600);
 
-    updateCountdown();
-    setInterval(updateCountdown, 1000);
+  options.forEach((item,i)=>{
+    const start=-Math.PI/2+i*slice;
+    const end=start+slice;
 
-    // گردونه با دقیقاً چهار گزینه
-    const canvas = document.getElementById('wheel');
-    const ctx = canvas.getContext('2d');
-    const options = ['عکس یلدایی', 'پیام تبریک', 'خاطره یلدا', 'غزل‌خوانی'];
-    const wheelColors = ['#9e1832', '#174c3b', '#bd8737', '#74233b'];
-    const slice = (Math.PI * 2) / 4;
+    ctx.beginPath();
+    ctx.moveTo(center,center);
+    ctx.arc(center,center,radius,start,end);
+    ctx.closePath();
+    ctx.fillStyle=colors[i];
+    ctx.fill();
+    ctx.strokeStyle='#f5d99b';
+    ctx.lineWidth=5;
+    ctx.stroke();
 
-    function drawWheel() {
-      const center = 300;
-      const radius = 285;
-      ctx.clearRect(0, 0, 600, 600);
+    ctx.save();
+    ctx.translate(center,center);
+    ctx.rotate(start+slice/2);
+    ctx.textAlign='center';
+    ctx.textBaseline='middle';
+    ctx.fillStyle='#fff';
+    ctx.font='bold 34px Vazirmatn, Tahoma, sans-serif';
+    ctx.fillText(item.title,170,0);
+    ctx.restore();
+  });
+}
+drawWheel();
 
-      options.forEach((option, i) => {
-        const start = -Math.PI / 2 + i * slice;
-        const end = start + slice;
+// محدودیت دو بار چرخش برای هر مرورگر و دستگاه
+const STORAGE_KEY='yalda_wheel_spins_2026';
+let spins=Number(localStorage.getItem(STORAGE_KEY)||0);
+let currentRotation=0;
+let spinning=false;
 
-        ctx.beginPath();
-        ctx.moveTo(center, center);
-        ctx.arc(center, center, radius, start, end);
-        ctx.closePath();
-        ctx.fillStyle = wheelColors[i];
-        ctx.fill();
-        ctx.strokeStyle = '#f5d99b';
-        ctx.lineWidth = 5;
-        ctx.stroke();
+function updateSpinStatus(){
+  const remaining=Math.max(0,2-spins);
+  document.getElementById('spinCount').textContent=
+    remaining>0
+    ? 'تعداد چرخش باقی‌مانده: '+remaining+' بار'
+    : 'تعداد چرخش شما به پایان رسیده است.';
 
-        ctx.save();
-        ctx.translate(center, center);
-        ctx.rotate(start + slice / 2);
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'middle';
-        ctx.fillStyle = '#ffffff';
-        ctx.font = 'bold 34px Vazirmatn, Tahoma, sans-serif';
-        ctx.fillText(option, 170, 0);
-        ctx.restore();
-      });
-    }
+  document.getElementById('spinButton').disabled=remaining===0||spinning;
+}
 
-    drawWheel();
+function spinWheel(){
+  if(spinning||spins>=2)return;
 
-    let currentRotation = 0;
-    let spinning = false;
+  spinning=true;
+  spins++;
+  localStorage.setItem(STORAGE_KEY,String(spins));
+  updateSpinStatus();
 
-    function spinWheel() {
-      if (spinning) return;
+  const button=document.getElementById('spinButton');
+  const result=document.getElementById('wheelResult');
+  const description=document.getElementById('wheelDescription');
 
-      spinning = true;
-      const button = document.getElementById('spinButton');
-      const result = document.getElementById('wheelResult');
-      button.disabled = true;
-      result.textContent = '';
+  result.textContent='گردونه در حال چرخش است...';
+  description.style.display='none';
 
-      const chosen = Math.floor(Math.random() * 4);
-      const extraTurns = 5 + Math.floor(Math.random() * 4);
-      const targetAngle = (Math.PI * 2) * extraTurns +
-        (Math.PI * 2 - (chosen * slice + slice / 2));
+  // انتخاب تصادفی یکی از چهار گزینه
+  const chosen=Math.floor(Math.random()*4);
+  const extraTurns=5+Math.floor(Math.random()*3);
+  const targetAngle=
+    Math.PI*2*extraTurns+
+    (Math.PI*2-(chosen*slice+slice/2));
 
-      currentRotation += targetAngle;
-      canvas.style.transform = `rotate(${currentRotation}rad)`;
+  currentRotation+=targetAngle;
+  canvas.style.transform='rotate('+currentRotation+'rad)';
 
-      setTimeout(() => {
-        result.textContent = 'پیشنهاد تو: ' + options[chosen];
-        button.disabled = false;
-        spinning = false;
-      }, 5100);
-    }
+  setTimeout(()=>{
+    result.textContent='نتیجه گردونه: '+options[chosen].title;
 
-    // فال حافظ
-    const fortunes = [
-      'یوسف گمگشته بازآید به کنعان غم مخور\nکلبه احزان شود روزی گلستان غم مخور\n\nدل قوی دار؛ روزهای روشن در راه‌اند.',
-      'صلاح کار کجا و من خراب کجا\nببین تفاوت ره کز کجاست تا به کجا\n\nبا امید و تلاش، مسیر درست روشن خواهد شد.',
-      'رسید مژده که ایام غم نخواهد ماند\nچنان نماند و چنین نیز هم نخواهد ماند\n\nهیچ حال و روزی ماندگار نیست؛ امیدت را حفظ کن.',
-      'دوش وقت سحر از غصه نجاتم دادند\nو اندر آن ظلمت شب آب حیاتم دادند\n\nگاهی درست در دل تاریکی، روشنایی پیدا می‌شود.'
-    ];
+    description.innerHTML=
+      '<strong>'+options[chosen].title+' :</strong> '+
+      options[chosen].description;
 
-    function getFortune() {
-      const chosen = fortunes[Math.floor(Math.random() * fortunes.length)];
-      const box = document.getElementById('fortune');
-      box.textContent = chosen;
-      box.style.display = 'block';
-    }
+    description.style.display='block';
+    spinning=false;
+    updateSpinStatus();
+  },5100);
+}
 
-    // اشتراک‌گذاری و کپی متن
-    const greeting =
-      'یلدایتان سرشار از مهر و لبخند 🍉\n' +
-      'امیدواریم در کنار عزیزانتان، شبی پر از آرامش، شادی و خاطره‌های شیرین داشته باشید.\n' +
-      'انجمن اسلامی دانشجویان مستقل دانشگاه علوم پزشکی رفسنجان';
+updateSpinStatus();
 
-    async function shareText(text) {
-      if (navigator.share) {
-        try {
-          await navigator.share({ text });
-        } catch (error) {}
-      } else {
-        copyText(text);
-        alert('متن کپی شد؛ می‌توانی آن را ارسال کنی.');
-      }
-    }
+// فال حافظ
+const fortunes=[
+'یوسف گمگشته بازآید به کنعان غم مخور\nکلبه احزان شود روزی گلستان غم مخور\n\nدل قوی دار؛ روزهای روشن در راه‌اند.',
+'صلاح کار کجا و من خراب کجا\nببین تفاوت ره کز کجاست تا به کجا\n\nبا امید و تلاش، مسیر درست روشن خواهد شد.',
+'رسید مژده که ایام غم نخواهد ماند\nچنان نماند و چنین نیز هم نخواهد ماند\n\nهیچ حال و روزی ماندگار نیست؛ امیدت را حفظ کن.',
+'دوش وقت سحر از غصه نجاتم دادند\nو اندر آن ظلمت شب آب حیاتم دادند\n\nگاهی درست در دل تاریکی، روشنایی پیدا می‌شود.'
+];
 
-    async function copyText(text) {
-      try {
-        await navigator.clipboard.writeText(text);
-      } catch (error) {
-        const area = document.createElement('textarea');
-        area.value = text;
-        document.body.appendChild(area);
-        area.select();
-        document.execCommand('copy');
-        area.remove();
-      }
-    }
+function getFortune(){
+  const chosen=fortunes[Math.floor(Math.random()*fortunes.length)];
+  const box=document.getElementById('fortune');
+  box.textContent=chosen;
+  box.style.display='block';
+}
 
-    function sharePostcard() {
-      shareText(greeting);
-    }
+// اشتراک‌گذاری و کپی
+const greeting=
+'یلدایتان سرشار از مهر و لبخند 🍉\n'+
+'امیدواریم در کنار عزیزانتان، شبی پر از آرامش، شادی و خاطره‌های شیرین داشته باشید.\n'+
+'انجمن اسلامی دانشجویان مستقل دانشگاه علوم پزشکی رفسنجان';
 
-    function copyGreeting() {
-      copyText(greeting);
-      alert('متن تبریک کپی شد.');
-    }
+async function shareText(text){
+  if(navigator.share){
+    try{await navigator.share({text});}catch(error){}
+  }else{
+    await copyText(text);
+    alert('متن کپی شد؛ می‌توانی آن را ارسال کنی.');
+  }
+}
 
-    function shareMemory() {
-      const memory = document.getElementById('memoryText').value.trim();
-      if (!memory) {
-        alert('اول خاطره‌ات را بنویس.');
-        return;
-      }
-      shareText('خاطره یلدایی من:\n' + memory);
-    }
-  </script>
+async function copyText(text){
+  try{
+    await navigator.clipboard.writeText(text);
+  }catch(error){
+    const area=document.createElement('textarea');
+    area.value=text;
+    document.body.appendChild(area);
+    area.select();
+    document.execCommand('copy');
+    area.remove();
+  }
+}
+
+function sharePostcard(){shareText(greeting)}
+
+function copyGreeting(){
+  copyText(greeting);
+  alert('متن تبریک کپی شد.');
+}
+
+function shareMemory(){
+  const memory=document.getElementById('memoryText').value.trim();
+  if(!memory){
+    alert('اول خاطره‌ات را بنویس.');
+    return;
+  }
+  shareText('خاطره یلدایی من:\n'+memory);
+}
+</script>
 </body>
 </html>
