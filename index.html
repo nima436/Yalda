@@ -5,191 +5,117 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#190f20">
-<meta name="description" content="جشن آنلاین شب یلدا؛ هدیه انجمن اسلامی دانشجویان مستقل دانشگاه علوم پزشکی رفسنجان">
 <title>شب یلدا | انجمن اسلامی دانشجویان مستقل</title>
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800;900&display=swap" rel="stylesheet">
 
 <style>
-:root {
-  --bg:#190f20;
-  --panel:#281827;
-  --red:#a9233d;
-  --red2:#d34b59;
-  --gold:#edc77d;
-  --cream:#fff1dc;
-  --muted:#d3bdc1;
+*{box-sizing:border-box}
+body{
+ margin:0;background:#190f20;color:#fff1dc;
+ font-family:Vazirmatn,Tahoma,sans-serif;text-align:center;
 }
-* {box-sizing:border-box}
-html {scroll-behavior:smooth}
-body {
-  margin:0;
-  background:var(--bg);
-  color:var(--cream);
-  font-family:'Vazirmatn',Tahoma,sans-serif;
-  text-align:center;
+button{font-family:inherit;cursor:pointer}
+.hero{
+ padding:40px 15px;
+ background:radial-gradient(ellipse at top,#793044,#190f20 75%);
 }
-button {font-family:inherit;cursor:pointer}
-.hero {
-  min-height:390px;
-  padding:45px 18px 35px;
-  background:
-    radial-gradient(ellipse at 50% 15%,#793044 0%,transparent 65%),
-    linear-gradient(150deg,#2d1429,#190f20);
-  position:relative;
-  overflow:hidden;
+.logo{
+ width:80px;height:80px;border:2px solid #edc77d;
+ border-radius:50%;display:grid;place-items:center;
+ font-size:40px;margin:auto;
 }
-.hero:before,.hero:after {
-  content:"✦";
-  position:absolute;
-  color:#edc77d66;
-  font-size:55px;
+h1{color:#edc77d;font-size:clamp(25px,6vw,40px)}
+.brand{color:#edc77d;font-size:13px}
+.container{max-width:760px;margin:auto;padding:15px}
+.card{
+ background:linear-gradient(145deg,#302031,#231626);
+ border:1px solid #edc77d55;border-radius:20px;
+ padding:23px 16px;margin:20px 0;
 }
-.hero:before {top:40px;right:9%}
-.hero:after {bottom:35px;left:10%}
-.logo {
-  width:85px;height:85px;
-  border:2px solid var(--gold);
-  border-radius:50%;
-  display:grid;place-items:center;
-  font-size:43px;margin:auto;
-  background:#ffffff0d;
-  box-shadow:0 0 30px #edc77d20;
+.card h2{color:#edc77d}
+p{line-height:2;color:#dfcbd0;font-size:14px}
+.menu{
+ display:flex;justify-content:center;gap:9px;flex-wrap:wrap;
+ margin:20px 0;
 }
-.brand {
-  color:var(--gold);
-  font-size:13px;
-  margin-top:20px;
+.btn{
+ background:#a9233d;color:white;border:1px solid #edc77d;
+ border-radius:12px;padding:12px 17px;font-size:14px;
 }
-h1 {
-  font-size:clamp(28px,7vw,44px);
-  color:var(--gold);
-  margin:10px 0;
+.btn.secondary{background:#ffffff12}
+.btn:hover{filter:brightness(1.2)}
+.hidden{display:none!important}
+.letter{
+ background:linear-gradient(145deg,#fff0d8,#e5c49a);
+ color:#58263a;border-radius:15px;padding:23px;
+ line-height:2.3;margin-top:18px;
 }
-.hero p {color:var(--muted);font-size:14px;line-height:2}
-.container {max-width:780px;margin:auto;padding:15px}
-.menu {
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:10px;margin:20px 0;
+.letter h2{color:#a9233d}
+.letter p{color:#58263a}
+.countdown{
+ display:grid;grid-template-columns:repeat(4,1fr);gap:7px;
 }
-.btn {
-  border:1px solid #edc77d66;
-  background:linear-gradient(135deg,#a9233d,#762039);
-  color:white;
-  padding:12px 16px;
-  border-radius:13px;
-  font-size:14px;
-  transition:.2s;
+.timebox{
+ background:#ffffff10;border:1px solid #edc77d55;
+ border-radius:12px;padding:10px 3px;
 }
-.btn:hover {filter:brightness(1.18);transform:translateY(-2px)}
-.btn.secondary {background:#ffffff0b}
-.btn:disabled {opacity:.5;cursor:not-allowed}
-.card {
-  background:linear-gradient(145deg,#302031,#231626);
-  border:1px solid #edc77d38;
-  border-radius:22px;
-  padding:25px 18px;
-  margin:22px 0;
-  box-shadow:0 12px 35px #0003;
+.timebox strong{display:block;color:#edc77d;font-size:23px}
+.timebox span{font-size:11px;color:#dfcbd0}
+
+/* گردونه یلدایی */
+.wheel-wrap{
+ position:relative;
+ width:min(310px,82vw);
+ margin:25px auto 20px;
+ display:grid;
+ place-items:center;
 }
-.card h2 {color:var(--gold);font-size:22px}
-.card p {color:var(--muted);font-size:14px;line-height:2}
-.icon {font-size:40px}
-.gold {color:var(--gold)}
-.countdown {
-  display:grid;
-  grid-template-columns:repeat(4,1fr);
-  gap:8px;margin-top:22px;
+#wheel{
+ width:100%;
+ height:auto;
+ filter:drop-shadow(0 7px 12px #0005);
 }
-.timebox {
-  background:#ffffff0b;
-  border:1px solid #edc77d35;
-  padding:12px 4px;
-  border-radius:13px;
+.pointer{
+ position:absolute;
+ top:-12px;
+ z-index:3;
+ color:#edc77d;
+ font-size:36px;
+ text-shadow:0 2px 5px #000;
 }
-.timebox strong {
-  display:block;color:var(--gold);
-  font-size:24px;
+.result{
+ color:#edc77d;
+ font-weight:bold;
+ font-size:16px;
+ line-height:2.2;
+ min-height:65px;
+ margin:15px 0;
 }
-.timebox span {font-size:11px;color:var(--muted)}
-.letter {
-  background:linear-gradient(145deg,#fff0d8,#e5c49a);
-  color:#58263a;
-  padding:25px 17px;
-  border-radius:15px;
-  line-height:2.3;
-  margin-top:20px;
+.counter{color:#dfcbd0;font-size:13px}
+.poem{
+ color:#ffe2ad;white-space:pre-line;
+ font-size:17px;line-height:2.5;margin:20px 0;
 }
-.letter h2 {color:#a9233d}
-.letter p {color:#58263a}
-.hidden {display:none!important}
-.poem {
-  color:#ffe2ad;
-  font-size:18px;
-  line-height:2.5;
-  margin:22px 0;
-  white-space:pre-line;
+.meaning{
+ background:#ffffff0c;border-right:3px solid #edc77d;
+ border-radius:10px;padding:14px;line-height:2.2;
 }
-.meaning {
-  border-top:1px solid #ffffff20;
-  padding-top:15px;
-  color:var(--muted);
-  line-height:2.2;
-  font-size:14px;
+.actions{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
+footer{
+ padding:30px 10px;border-top:1px solid #ffffff20;
+ color:#dfcbd0;font-size:12px;line-height:2.5;
 }
-.wheel {
-  width:min(230px,65vw);
-  height:min(230px,65vw);
-  border:8px solid var(--gold);
-  border-radius:50%;
-  margin:20px auto;
-  display:grid;place-items:center;
-  font-size:45px;
-  background:conic-gradient(
-    #a9233d 0 60deg,
-    #e8bd70 60deg 120deg,
-    #63304f 120deg 180deg,
-    #a9233d 180deg 240deg,
-    #e8bd70 240deg 300deg,
-    #63304f 300deg 360deg
-  );
-  box-shadow:0 0 25px #edc77d30;
-  transition:transform 3.2s cubic-bezier(.15,.7,.15,1);
+.toast{
+ position:fixed;bottom:20px;left:50%;
+ transform:translateX(-50%);
+ background:#edc77d;color:#281827;
+ border-radius:12px;padding:12px 20px;
+ opacity:0;transition:.3s;pointer-events:none;
 }
-.result {
-  color:var(--gold);
-  min-height:55px;
-  line-height:2;
-  margin:12px 0;
-}
-.actions {display:flex;gap:9px;justify-content:center;flex-wrap:wrap}
-footer {
-  padding:35px 15px;
-  border-top:1px solid #ffffff16;
-  color:var(--muted);
-  font-size:12px;
-  line-height:2.5;
-}
-footer strong {color:var(--gold)}
-.toast {
-  position:fixed;
-  bottom:22px;left:50%;
-  transform:translateX(-50%);
-  background:#edc77d;color:#281827;
-  padding:12px 20px;
-  border-radius:12px;
-  font-size:13px;
-  z-index:10;
-  opacity:0;
-  pointer-events:none;
-  transition:.3s;
-}
-.toast.show {opacity:1}
-.small {font-size:11px!important;color:#bda9b2!important}
-@media(min-width:600px) {
-  .menu {grid-template-columns:repeat(4,1fr)}
+.toast.show{opacity:1}
+@media(max-width:400px){
+ .card{padding:18px 12px}
+ .poem{font-size:15px}
 }
 </style>
 </head>
@@ -197,310 +123,376 @@ footer strong {color:var(--gold)}
 <body>
 
 <header class="hero">
-  <div class="logo">🍉</div>
-  <div class="brand">انجمن اسلامی دانشجویان مستقل</div>
-  <h1>یلدا؛ روایت مهر و روشنایی</h1>
-  <p>بلندترین شب سال، بهانه‌ای برای نزدیک‌تر شدن دل‌ها</p>
-  <p>یک شب، هزار خاطره، به وسعت یک دوستی ❤️</p>
+ <div class="logo">🍉</div>
+ <div class="brand">انجمن اسلامی دانشجویان مستقل</div>
+ <h1>یلدا؛ روایت مهر و روشنایی</h1>
+ <p>بلندترین شب سال، بهانه‌ای برای نزدیک‌تر شدن دل‌ها</p>
 </header>
 
 <main class="container">
 
-  <section class="card">
-    <div class="icon">⏳</div>
-    <h2>تا شب یلدای بعدی</h2>
-    <p>برای یک شب پر از مهر و خاطره، دوباره آماده شویم.</p>
-    <div class="countdown" id="countdown">
-      <div class="timebox"><strong>--</strong><span>روز</span></div>
-      <div class="timebox"><strong>--</strong><span>ساعت</span></div>
-      <div class="timebox"><strong>--</strong><span>دقیقه</span></div>
-      <div class="timebox"><strong>--</strong><span>ثانیه</span></div>
-    </div>
-  </section>
+<section class="card">
+ <h2>⏳ تا شب یلدای بعدی</h2>
+ <div class="countdown" id="countdown"></div>
+</section>
 
-  <nav class="menu">
-    <button class="btn" onclick="goTo('postcard')">💌 کارت‌پستال</button>
-    <button class="btn" onclick="goTo('hafez')">📖 فال حافظ</button>
-    <button class="btn" onclick="goTo('wheel')">🎡 گردونه چالش</button>
-    <button class="btn secondary" onclick="shareSite()">🔗 اشتراک‌گذاری</button>
-  </nav>
+<nav class="menu">
+ <button class="btn" onclick="goTo('postcard')">💌 کارت‌پستال</button>
+ <button class="btn" onclick="goTo('hafez')">📖 فال حافظ</button>
+ <button class="btn" onclick="goTo('wheel')">🎡 گردونه چالش</button>
+ <button class="btn secondary" onclick="shareSite()">🔗 اشتراک‌گذاری</button>
+</nav>
 
-  <section class="card" id="postcard">
-    <div class="icon">💌</div>
-    <h2>یک کارت برای تو</h2>
-    <p>گاهی یک پیام ساده می‌تواند دل کسی را گرم کند.</p>
-    <button class="btn" onclick="openCard()">باز کردن کارت‌پستال</button>
+<section class="card" id="postcard">
+ <h2>💌 یک کارت برای تو</h2>
+ <p>یک پیام کوچک برای گرم‌تر شدن دلت</p>
+ <button class="btn" onclick="openCard()">باز کردن کارت‌پستال</button>
+ <div class="letter hidden" id="letter">
+  <div style="font-size:35px">🍎❤️🍉</div>
+  <h2>یلدات به مهر و شادی</h2>
+  <p>
+   در بلندترین شب سال، آرزو می‌کنیم
+   چراغ دلت همیشه روشن، سفره‌ات پربرکت
+   و لحظه‌هایت سرشار از عشق و آرامش باشد.
+  </p>
+  <strong>با مهر؛ انجمن اسلامی دانشجویان مستقل</strong>
+  <br>دانشگاه علوم پزشکی رفسنجان
+  <br><br>
+  <button class="btn" onclick="shareCard()">اشتراک‌گذاری پیام</button>
+ </div>
+</section>
 
-    <div class="letter hidden" id="letter">
-      <div style="font-size:38px">🍎❤️🍉</div>
-      <h2>یلدات به مهر و شادی</h2>
-      <p>
-        در بلندترین شب سال، آرزو می‌کنیم
-        چراغ دلت همیشه روشن،
-        سفره‌ات پربرکت و لحظه‌هایت
-        سرشار از عشق، امید و آرامش باشد.
-      </p>
-      <p>
-        به امید روزهایی روشن‌تر و فردایی بهتر؛
-        در کنار هم و برای هم.
-      </p>
-      <strong>با مهر؛ انجمن اسلامی دانشجویان مستقل</strong>
-      <br>
-      دانشگاه علوم پزشکی رفسنجان
-      <br><br>
-      <div class="actions">
-        <button class="btn" onclick="printCard()">🖨 چاپ کارت</button>
-        <button class="btn secondary" onclick="shareCard()">🔗 اشتراک کارت</button>
-      </div>
-    </div>
-  </section>
+<section class="card" id="hafez">
+ <h2>🌙 فال حافظ</h2>
+ <p>نیت کنید و دکمه را بزنید؛ هر بار فالی تازه دریافت کنید.</p>
+ <button class="btn" onclick="getFal()">نیت کردم؛ فال بگیر</button>
+ <div id="falResult" class="hidden">
+  <div class="poem" id="poem"></div>
+  <h3 style="color:#edc77d">تعبیر فال</h3>
+  <div class="meaning" id="meaning"></div>
+  <br>
+  <div class="actions">
+   <button class="btn" onclick="copyFal()">📋 کپی فال</button>
+   <button class="btn secondary" onclick="getFal()">فال دوباره</button>
+  </div>
+ </div>
+</section>
 
-  <section class="card" id="hafez">
-    <div class="icon">📖🌙</div>
-    <h2>فال حافظ</h2>
-    <p>چشم‌ها را ببند، نیت کن و به حافظ بسپار...</p>
-    <button class="btn" onclick="getFal()">نیت کردم؛ فال بگیر</button>
+<!-- گردونه چالش یلدایی -->
+<section class="card" id="wheel">
+ <h2>🎡 گردونه چالش یلدایی</h2>
+ <p>گردونه را بچرخانید و چالش امشب‌تان را دریافت کنید!</p>
 
-    <div id="falResult" class="hidden">
-      <div class="poem" id="poem"></div>
-      <h3 class="gold">تعبیر فال</h3>
-      <p class="meaning" id="meaning"></p>
-      <div class="actions">
-        <button class="btn" onclick="copyFal()">📋 کپی فال</button>
-        <button class="btn secondary" onclick="getFal()">فال دوباره</button>
-      </div>
-    </div>
-  </section>
+ <div class="wheel-wrap">
+  <div class="pointer">▼</div>
+  <canvas id="wheelCanvas" width="600" height="600"></canvas>
+ </div>
 
-  <section class="card" id="wheel">
-    <div class="icon">🎡</div>
-    <h2>گردونه چالش یلدایی</h2>
-    <p>گردونه را بچرخان و چالش امشبت را دریافت کن!</p>
-    <div style="color:var(--gold);font-size:25px">▼</div>
-    <div class="wheel" id="wheelCircle">🍉</div>
-    <button class="btn" id="spinButton" onclick="spin()">بچرخون!</button>
-    <div class="result" id="challengeResult"></div>
-  </section>
+ <button class="btn" id="spinButton" onclick="spin()">بچرخون!</button>
 
-  <section class="card">
-    <div class="icon">❤️</div>
-    <h2>یلدا یعنی...</h2>
-    <p>
-      یعنی باور داشته باشیم که حتی پس از طولانی‌ترین تاریکی‌ها،
-      روشنایی از راه می‌رسد.
-      <br>
-      یعنی کنار هم بودن، حتی اگر فاصله‌ها زیاد باشند.
-    </p>
-    <div class="gold">شب‌تان به مهر و روزگارتان روشن 🌹</div>
-  </section>
+ <p class="counter" id="wheelCounter">فرصت باقی‌مانده: ۲ از ۲</p>
+
+ <div class="result" id="challengeResult"></div>
+
+ <div class="meaning">
+  <strong>برای ثبت اثر و شرکت در مسابقه:</strong>
+  <br>
+  چالش خودت رو انجام بده و اثرت رو برامون بفرست.
+  بهترین آثار انتخاب می‌شن و جایزه ویژه یلدایی می‌گیرن.
+  <br><br>
+  <a href="https://t.me/MuqMostaghel"
+  style="color:#edc77d" target="_blank">@MuqMostaghel</a>
+ </div>
+</section>
+
+<section class="card">
+ <h2>❤️ یلدا یعنی...</h2>
+ <p>
+  یعنی باور داشته باشیم که حتی پس از طولانی‌ترین تاریکی‌ها،
+  روشنایی از راه می‌رسد.
+  <br>
+  یعنی کنار هم بودن، حتی اگر فاصله‌ها زیاد باشند.
+ </p>
+ <div style="color:#edc77d">شب‌تان به مهر و روزگارتان روشن 🌹</div>
+</section>
 
 </main>
 
 <footer>
-  <div style="font-size:28px">🍉</div>
-  <strong>انجمن اسلامی دانشجویان مستقل</strong>
-  <br>
-  دانشگاه علوم پزشکی رفسنجان
-  <br>
-  <span>فرهنگ، آگاهی و همدلی</span>
-  <br>
-  <span class="small">طراحی و اجرا؛ واحد فرهنگی و رسانه‌ای انجمن</span>
+ انجمن اسلامی دانشجویان مستقل
+ <br>
+ دانشگاه علوم پزشکی رفسنجان
+ <br>
+ طراحی و اجرا؛ واحد فرهنگی و رسانه‌ای انجمن
 </footer>
 
 <div class="toast" id="toast"></div>
 
 <script>
-function goTo(id) {
-  document.getElementById(id).scrollIntoView({
-    behavior:'smooth',
-    block:'center'
-  });
+function goTo(id){
+ document.getElementById(id).scrollIntoView({
+  behavior:'smooth',block:'center'
+ });
 }
 
-function toast(message) {
-  const box = document.getElementById('toast');
-  box.textContent = message;
-  box.classList.add('show');
-  setTimeout(() => box.classList.remove('show'),2500);
+function toast(message){
+ const box=document.getElementById('toast');
+ box.textContent=message;
+ box.classList.add('show');
+ setTimeout(()=>box.classList.remove('show'),2500);
 }
 
-function openCard() {
-  document.getElementById('letter').classList.remove('hidden');
+function openCard(){
+ document.getElementById('letter').classList.remove('hidden');
 }
 
-function updateCountdown() {
-  const now = new Date();
-  let year = now.getFullYear();
-  let target = new Date(year,11,21,20,0,0);
+function updateCountdown(){
+ const now=new Date();
+ let year=now.getFullYear();
+ let target=new Date(year,11,21,20,0,0);
+ if(now>=target) target=new Date(year+1,11,21,20,0,0);
 
-  if(now >= target) {
-    target = new Date(year+1,11,21,20,0,0);
-  }
+ const d=target-now;
+ const values=[
+  Math.floor(d/86400000),
+  Math.floor(d/3600000)%24,
+  Math.floor(d/60000)%60,
+  Math.floor(d/1000)%60
+ ];
+ const labels=['روز','ساعت','دقیقه','ثانیه'];
 
-  const diff = target-now;
-  const values = [
-    Math.floor(diff/86400000),
-    Math.floor(diff/3600000)%24,
-    Math.floor(diff/60000)%60,
-    Math.floor(diff/1000)%60
-  ];
-
-  const labels = ['روز','ساعت','دقیقه','ثانیه'];
-  document.getElementById('countdown').innerHTML =
-    values.map((v,i) =>
-      `<div class="timebox"><strong>${v}</strong><span>${labels[i]}</span></div>`
-    ).join('');
+ document.getElementById('countdown').innerHTML=
+ values.map((v,i)=>
+ `<div class="timebox"><strong>${v}</strong><span>${labels[i]}</span></div>`
+ ).join('');
 }
-
 updateCountdown();
 setInterval(updateCountdown,1000);
 
-const fales = [
-{
-poem:'یوسف گمگشته بازآید به کنعان غم مخور\nکلبه احزان شود روزی گلستان غم مخور',
-meaning:'ناامیدی را کنار بگذار. سختی‌ها همیشگی نیستند و با صبر و امید می‌توانی به روزهای روشن‌تری برسی.'
-},
-{
-poem:'رسید مژده که ایام غم نخواهد ماند\nچنان نماند و چنین نیز هم نخواهد ماند',
-meaning:'هیچ شرایطی همیشگی نیست. روزهای سخت می‌گذرند؛ امیدوار بمان و مسیرت را ادامه بده.'
-},
-{
-poem:'دوش وقت سحر از غصه نجاتم دادند\nو اندر آن ظلمت شب آب حیاتم دادند',
-meaning:'گاهی پس از تاریک‌ترین لحظات، فرصت تازه‌ای برای شروع و رشد پیدا می‌شود. امیدت را حفظ کن.'
-},
-{
-poem:'بر سر آنم که گر ز دست برآید\nدست به کاری زنم که غصه سر آید',
-meaning:'زمان آن رسیده که به جای ماندن در نگرانی‌ها، قدمی برای بهتر شدن شرایط برداری.'
-},
-{
-poem:'صلاح کار کجا و من خراب کجا\nببین تفاوت ره کز کجاست تا به کجا',
-meaning:'برای رسیدن به مقصد باید مسیر خود را بشناسی و با شناخت نقاط ضعف و قوتت تصمیم بگیری.'
-},
-{
-poem:'الا یا ایها الساقی ادر کأسا و ناولها\nکه عشق آسان نمود اول ولی افتاد مشکل‌ها',
-meaning:'مسیرهای ارزشمند همیشه آسان نیستند. برای رسیدن به خواسته‌هایت صبور و استوار باش.'
-},
-{
-poem:'دلا بسوز که سوز تو کارها بکند\nنیاز نیم شب و آب دیده سحرها بکند',
-meaning:'با صداقت، تلاش و امید می‌توانی در مسیر خواسته‌های ارزشمندت پیش بروی.'
-}
+const fales=[
+ {
+ poem:'یوسف گمگشته بازآید به کنعان غم مخور\nکلبه احزان شود روزی گلستان غم مخور',
+ meaning:'ناامیدی را کنار بگذار. سختی‌ها همیشگی نیستند و با صبر و امید می‌توانی به روزهای روشن‌تری برسی.'
+ },
+ {
+ poem:'رسید مژده که ایام غم نخواهد ماند\nچنان نماند و چنین نیز هم نخواهد ماند',
+ meaning:'هیچ شرایطی همیشگی نیست. روزهای سخت می‌گذرند؛ امیدوار بمان و مسیرت را ادامه بده.'
+ },
+ {
+ poem:'دوش وقت سحر از غصه نجاتم دادند\nو اندر آن ظلمت شب آب حیاتم دادند',
+ meaning:'گاهی پس از تاریک‌ترین لحظات، فرصت تازه‌ای برای شروع و رشد پیدا می‌شود.'
+ },
+ {
+ poem:'بر سر آنم که گر ز دست برآید\nدست به کاری زنم که غصه سر آید',
+ meaning:'به جای ماندن در نگرانی‌ها، قدمی برای بهتر شدن شرایط بردار.'
+ }
 ];
 
-let currentFal = null;
-
-function getFal() {
-  const index = Math.floor(Math.random()*fales.length);
-  currentFal = fales[index];
-  document.getElementById('poem').textContent=currentFal.poem;
-  document.getElementById('meaning').textContent=currentFal.meaning;
-  document.getElementById('falResult').classList.remove('hidden');
+let currentFal=null;
+function getFal(){
+ let n=Math.floor(Math.random()*fales.length);
+ currentFal=fales[n];
+ document.getElementById('poem').textContent=currentFal.poem;
+ document.getElementById('meaning').textContent=currentFal.meaning;
+ document.getElementById('falResult').classList.remove('hidden');
 }
 
-async function copyText(text) {
-  try {
-    await navigator.clipboard.writeText(text);
-    toast('با موفقیت کپی شد ❤️');
-  } catch(e) {
-    const area=document.createElement('textarea');
-    area.value=text;
-    document.body.appendChild(area);
-    area.select();
-    document.execCommand('copy');
-    area.remove();
-    toast('متن کپی شد ❤️');
-  }
+function copyText(text){
+ if(navigator.clipboard){
+  navigator.clipboard.writeText(text).then(()=>toast('متن کپی شد ❤️'))
+  .catch(()=>toast('کپی انجام نشد'));
+ }else{
+  toast('مرورگر شما از کپی پشتیبانی نمی‌کند');
+ }
+}
+function copyFal(){
+ if(currentFal)copyText(currentFal.poem+'\n\nتعبیر فال:\n'+currentFal.meaning);
+}
+function shareSite(){
+ if(navigator.share){
+  navigator.share({
+   title:'شب یلدای انجمن',
+   text:'به صفحه یلدایی انجمن دعوتی ❤️',
+   url:location.href
+  }).catch(()=>{});
+ }else{
+  copyText(location.href);
+ }
+}
+function shareCard(){
+ copyText('یلدات به مهر و شادی ❤️\nبا مهر؛ انجمن اسلامی دانشجویان مستقل دانشگاه علوم پزشکی رفسنجان');
 }
 
-function copyFal() {
-  if(!currentFal) return;
-  copyText(currentFal.poem+'\n\nتعبیر فال:\n'+currentFal.meaning);
-}
-
-async function shareSite() {
-  const data={
-    title:'شب یلدای انجمن',
-    text:'به صفحه یلدایی انجمن اسلامی دانشجویان مستقل دعوتی ❤️',
-    url:location.href
-  };
-
-  try {
-    if(navigator.share) {
-      await navigator.share(data);
-    } else {
-      await copyText(location.href);
-    }
-  } catch(e) {}
-}
-
-function shareCard() {
-  copyText('یلدات به مهر و شادی ❤️\nدر بلندترین شب سال، آرزوی عشق و امید و آرامش برایت داریم.\nانجمن اسلامی دانشجویان مستقل دانشگاه علوم پزشکی رفسنجان');
-}
-
-function printCard() {
-  const content=document.getElementById('letter').innerHTML;
-  const w=window.open('','','width=600,height=700');
-  if(!w) {
-    toast('اجازه باز شدن پنجره چاپ را بده.');
-    return;
-  }
-  w.document.write(`
-    <!DOCTYPE html>
-    <html lang="fa" dir="rtl">
-    <head>
-    <meta charset="UTF-8">
-    <title>کارت‌پستال یلدا</title>
-    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700;800&display=swap" rel="stylesheet">
-    <style>
-    body{font-family:Vazirmatn,Tahoma,sans-serif;background:#fff1dc;color:#58263a;text-align:center;padding:30px;line-height:2}
-    .card{border:3px solid #a9233d;border-radius:20px;padding:30px}
-    h2{color:#a9233d}
-    button{display:none}
-    </style>
-    </head>
-    <body><div class="card">${content}</div>
-    <script>window.onload=()=>window.print();<\/script>
-    </body></html>
-  `);
-  w.document.close();
-}
-
+/* اطلاعات چهار قسمت گردونه */
 const challenges=[
-'یک خاطره شیرین از دوران دانشجویی تعریف کن.',
-'برای یکی از دوستانت یک پیام محبت‌آمیز بفرست.',
-'یک بیت شعر درباره زمستان بخوان.',
-'یک عکس خلاقانه با حال‌وهوای یلدا بگیر.',
-'از یکی از اعضای خانواده‌ات تشکر کن.',
-'یک آرزوی خوب برای هم‌دانشگاهی‌هایت بنویس.',
-'یک کتاب خوب به دوستانت معرفی کن.',
-'یک خاطره خنده‌دار تعریف کن.',
-'برای فردا یک هدف خوب تعیین کن.',
-'یک جمله امیدبخش برای دیگران بنویس.',
-'به یکی از دوستان قدیمی‌ات پیام بده.',
-'یک شعر از حافظ بخوان.'
+ {
+  label:'عکس یلدایی',
+  text:'📸 یک عکس یلدایی بگیر و برای ما بفرست؛ بهترین عکس یلدایی جایزه می‌گیره!'
+ },
+ {
+  label:'پیام تبریک',
+  text:'💌 به کسی که مدت‌هاست باهاش ارتباط نداری پیام بده و شب یلدا رو تبریک بگو.'
+ },
+ {
+  label:'خاطره یلدا',
+  text:'🎞️ یک خاطره خوب از شب یلدا، به‌خصوص با حال‌وهوای دانشگاهی، برامون بفرست.'
+ },
+ {
+  label:'غزل‌خوانی',
+  text:'🎤 یک غزل از حافظ بخون و فایل صوتی‌اش رو برامون بفرست.'
+ }
 ];
 
-let spinning=false;
-let rotation=0;
+const colors=['#792b43','#26365e','#bd8a45','#45604f'];
 
-function spin() {
-  if(spinning) return;
+const canvas=document.getElementById('wheelCanvas');
+const ctx=canvas.getContext('2d');
 
-  spinning=true;
-  document.getElementById('spinButton').disabled=true;
-  document.getElementById('challengeResult').textContent='گردونه در حال چرخیدن است...';
+let angle=0;
+let busy=false;
 
-  const index=Math.floor(Math.random()*challenges.length);
-  rotation+=1800+Math.floor(Math.random()*360);
+const TWO_PI=Math.PI*2;
+const SLICE=TWO_PI/4;
 
-  document.getElementById('wheelCircle').style.transform=`rotate(${rotation}deg)`;
+function paintWheel(){
+ const cx=300,cy=300,r=280;
+ ctx.clearRect(0,0,600,600);
 
-  setTimeout(()=>{
-    document.getElementById('challengeResult').textContent='🎉 چالش شما: '+challenges[index];
-    spinning=false;
-    document.getElementById('spinButton').disabled=false;
-  },3300);
+ for(let i=0;i<4;i++){
+  const start=angle+i*SLICE;
+  const end=start+SLICE;
+
+  ctx.beginPath();
+  ctx.moveTo(cx,cy);
+  ctx.arc(cx,cy,r,start,end);
+  ctx.closePath();
+  ctx.fillStyle=colors[i];
+  ctx.fill();
+
+  ctx.strokeStyle='#f1d89c';
+  ctx.lineWidth=5;
+  ctx.stroke();
+
+  ctx.save();
+  ctx.translate(cx,cy);
+  ctx.rotate(start+SLICE/2);
+
+  ctx.fillStyle='#fff8ed';
+  ctx.font='bold 25px Vazirmatn, Tahoma';
+  ctx.textAlign='center';
+  ctx.textBaseline='middle';
+  ctx.direction='rtl';
+
+  ctx.fillText(challenges[i].label,175,0);
+
+  ctx.restore();
+ }
+
+ // مرکز گردونه
+ ctx.beginPath();
+ ctx.arc(cx,cy,49,0,TWO_PI);
+ ctx.fillStyle='#e2c17e';
+ ctx.fill();
+ ctx.strokeStyle='#fff1dc';
+ ctx.lineWidth=4;
+ ctx.stroke();
+
+ ctx.fillStyle='#38243b';
+ ctx.font='bold 23px Vazirmatn, Tahoma';
+ ctx.textAlign='center';
+ ctx.textBaseline='middle';
+ ctx.fillText('یلدا',cx,cy);
 }
-</script>
 
+/* تعداد فرصت‌ها؛ دو بار برای هر مرورگر */
+const countKey='yalda_wheel_count_v3';
+const resultKey='yalda_wheel_result_v3';
+const maxSpins=2;
+
+function getCount(){
+ return Math.min(maxSpins,Math.max(0,
+  parseInt(localStorage.getItem(countKey)||'0',10)||0
+ ));
+}
+
+function updateButton(){
+ const count=getCount();
+ const remaining=maxSpins-count;
+ const btn=document.getElementById('spinButton');
+
+ document.getElementById('wheelCounter').textContent=
+ 'فرصت باقی‌مانده: '+remaining+' از '+maxSpins;
+
+ if(remaining<=0){
+  btn.disabled=true;
+  btn.textContent='فرصت‌های شما تمام شد';
+ }else{
+  btn.disabled=false;
+  btn.textContent=count===0?'بچرخون!':'فرصت دوم: بچرخون!';
+ }
+}
+
+function saveResult(index){
+ localStorage.setItem(countKey,String(getCount()+1));
+ localStorage.setItem(resultKey,String(index));
+}
+
+function spin(){
+ if(busy||getCount()>=maxSpins)return;
+
+ busy=true;
+ const btn=document.getElementById('spinButton');
+ btn.disabled=true;
+ document.getElementById('challengeResult').textContent=
+ 'گردونه در حال چرخیدن است...';
+
+ const selected=Math.floor(Math.random()*4);
+ const start=angle;
+
+ // موقعیت نهایی طوری محاسبه می‌شود که گزینه انتخاب‌شده زیر فلش بایستد.
+ const pointerAngle=-Math.PI/2;
+ const centerOffset=(selected+0.5)*SLICE;
+ const currentMod=((start%TWO_PI)+TWO_PI)%TWO_PI;
+ const desiredMod=((pointerAngle-centerOffset)%TWO_PI+TWO_PI)%TWO_PI;
+ const extraAngle=((desiredMod-currentMod)%TWO_PI+TWO_PI)%TWO_PI;
+ const finalAngle=start+TWO_PI*5+extraAngle;
+
+ const startTime=performance.now();
+ const duration=4300;
+
+ function frame(now){
+  const t=Math.min(1,(now-startTime)/duration);
+  const ease=1-Math.pow(1-t,4);
+
+  angle=start+(finalAngle-start)*ease;
+  paintWheel();
+
+  if(t<1){
+   requestAnimationFrame(frame);
+  }else{
+   angle=finalAngle;
+   paintWheel();
+   busy=false;
+
+   document.getElementById('challengeResult').textContent=
+    challenges[selected].text;
+
+   saveResult(selected);
+   updateButton();
+  }
+ }
+ requestAnimationFrame(frame);
+}
+
+paintWheel();
+
+const saved=localStorage.getItem(resultKey);
+if(saved!==null && challenges[Number(saved)]){
+ document.getElementById('challengeResult').textContent=
+ challenges[Number(saved)].text;
+}
+updateButton();
+
+</script>
 </body>
 </html>
